@@ -1,94 +1,116 @@
-# Tripleseat Native Lead Form (WordPress)
+# Tripleseat Forms (WordPress)
 
-This plugin renders a native WordPress form and submits directly to the Tripleseat Lead API without using an iframe.
+Native WordPress lead forms for Tripleseat without using an iframe.
 
-## 1) Install
+## Disclaimer
 
-1. Upload the `tripleseat-native-lead-form` folder to `wp-content/plugins/`.
-2. Activate **Tripleseat Native Lead Form** in WordPress Admin.
+This plugin is an independent project.  
+It was **not created by, affiliated with, sponsored by, or endorsed by Tripleseat**.
 
-## 2) Configure API and defaults
+## What this plugin does
 
-In WordPress Admin:
+- Sends leads to the Tripleseat Lead API (`/v1/leads/create.js`)
+- Provides a full **Forms** builder in WordPress admin
+- Pulls live account data from Tripleseat for:
+  - locations
+  - lead forms
+  - lead sources
+  - referral sources
+- Supports:
+  - single location + single lead form + single lead source mode
+  - location routing pairs mode
+- Lets you choose field visibility, required fields, and per-field icon display
+- Saves reusable form configurations (unique by WordPress `form_id`)
+- Shows where saved forms are currently used (pages/posts)
+- Includes a **Styles** tab for editable form input CSS
 
-1. Go to `Settings` > `Tripleseat Leads`.
-2. Add your `Public API Key`.
-3. Optional: set `Default Success Message`.
-4. Save changes.
+## Installation
 
-The settings screen includes a **Shortcode Builder** that loads live dropdowns from your Tripleseat account:
+1. Upload `tripleseat-native-lead-form` to `wp-content/plugins/`.
+2. Activate **Tripleseat Forms**.
+3. Open **Tripleseat Forms** in the WordPress admin sidebar.
 
-- Location
-- Lead Form
-- Lead Source
-- Referral Source
+## Setup
 
-The builder also lets you:
+### 1) API connection tab
 
-- Select which referral sources appear in the form dropdown
-- Build `location_routes` pairs by linking location + lead form (+ optional lead source)
-- Save reusable shortcode bubbles (unique by WordPress `form_id`)
+Set:
 
-The endpoint is auto-built as:
+- `Public API Key` (required)
+- `Endpoint Base URL` (defaults to Tripleseat lead endpoint)
 
-`https://api.tripleseat.com/v1/leads/create.js?public_key=YOUR_PUBLIC_KEY`
+### 2) Forms tab
 
-## 3) Add shortcode to page
+Use the Shortcode Builder to:
 
-Basic usage (uses saved settings):
+- choose targeting mode (single vs location routes)
+- choose location/form/source
+- choose referral dropdown options from live Tripleseat sources
+- choose which form fields show, are required, and show icons
+- set submit button text
+- generate and save reusable shortcode configurations
+
+### 3) Styles tab
+
+Edit CSS applied to form inputs/selects/textareas using the WP code editor.
+
+## Shortcode
+
+Basic:
 
 ```text
 [tripleseat_lead_form]
 ```
 
-Useful options:
+Example:
 
 ```text
 [tripleseat_lead_form
-  require_referral_source="true"
-  show_location_selector="auto"
-  location_label="Which winery location are you interested in?"
-  form_id="winery-events"
+  form_id="wedding-events-form"
+  location_id="8019"
+  lead_form_id="8818"
+  lead_source_id="2"
+  visible_fields="first_name,last_name,email_address,phone_number,event_description,event_date,start_time,end_time,guest_count,referral_source_id"
+  required_fields="first_name,last_name,email_address,phone_number,event_description,event_date,start_time,end_time,guest_count"
+  icon_fields="first_name,last_name,email_address,phone_number,event_date,start_time,end_time,guest_count,referral_source_id"
 ]
 ```
 
-## 4) Attribution capture
+## Supported shortcode attributes
 
-The plugin captures and sends these lead fields when present in URL params (or existing cookies):
+- `form_id`
+- `endpoint_url`
+- `lead_form_id`
+- `location_id`
+- `lead_source_id`
+- `referral_source_id`
+- `submit_label`
+- `success_message`
+- `visible_fields`
+- `required_fields`
+- `icon_fields`
+- `referral_options`
+- `location_routes`
+- `show_location_selector` (`true`, `false`, `auto`)
+- `location_label`
+- `require_referral_source`
+- `validate_only`
 
-- `campaign_source` (from `utm_source`)
-- `campaign_medium` (from `utm_medium`)
-- `campaign_name` (from `utm_campaign`)
-- `campaign_term` (from `utm_term`)
-- `campaign_content` (from `utm_content`)
+## Field/data behavior
+
+- Email format is validated
+- Phone formatting and basic phone validation is applied
+- Optional extension toggle is supported
+- Referral "Other" text can be conditionally shown
+- UTM + gclid tracking values are captured and sent
+
+Tracked fields:
+
+- `campaign_source` (`utm_source`)
+- `campaign_medium` (`utm_medium`)
+- `campaign_name` (`utm_campaign`)
+- `campaign_term` (`utm_term`)
+- `campaign_content` (`utm_content`)
 - `gclid`
 
-These values are stored in cookies for 30 days and included on submit.
-
-## 5) Included form fields
-
-- First name
-- Last name
-- Email address
-- Phone number and extension
-- Company
-- Nature of this event
-- Event date
-- Start time
-- End time
-- Number of people
-- Any additional information
-- How did you hear about us (dropdown from selected Tripleseat referral sources)
-
-## 6) Extra shortcode attributes
-
-- `endpoint_url="https://api.tripleseat.com/v1/leads/create.js?public_key=..."` to bypass saved settings
-- `lead_form_id="12345"`
-- `location_id="67890"`
-- `lead_source_id="12"`
-- `referral_source_id="34"`
-- `referral_options="10|Google\n11|Instagram\n99|Other|allow_other"`
-- `location_routes="Napa|101|201|10\nSonoma|102|202|10"`
-- `require_referral_source="true"`
-- `show_location_selector="true|false|auto"`
-- `validate_only="true"` to validate only (no lead created)
+Tracking cookies are stored for 30 days.

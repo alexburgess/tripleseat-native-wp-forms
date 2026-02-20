@@ -1,0 +1,71 @@
+.fakd.fa-duotone-solid-bag-shopping-slash, .fa-kit-duotone.fa-duotone-solid-bag-shopping-slash { --fa: "\e003"; }
+.fakd.fa-duotone-solid-bookmark-slash, .fa-kit-duotone.fa-duotone-solid-bookmark-slash { --fa: "\e001"; }
+.fakd.fa-duotone-solid-paper-plane-top-rotate-right, .fa-kit-duotone.fa-duotone-solid-paper-plane-top-rotate-right { --fa: "\e000"; }
+.fakd.fa-duotone-solid-person-burst-slash, .fa-kit-duotone.fa-duotone-solid-person-burst-slash { --fa: "\e004"; }
+.fakd.fa-duotone-solid-ticket-slash, .fa-kit-duotone.fa-duotone-solid-ticket-slash { --fa: "\e002"; }
+
+.fakd, .fa-kit-duotone {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: var(--fa-display, inline-block);
+  font-family: "Font Awesome Kit Duotone";
+  font-style: normal;
+  font-synthesis: none;
+  font-variant: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+  position: relative;
+  text-rendering: auto;
+}
+
+.fakd::before, .fa-kit-duotone::before {
+  content: var(--fa)/"";
+}
+
+@supports not (content: ''/'') {
+  .fakd::before, .fa-kit-duotone::before {
+    content: var(--fa);
+  }
+}
+
+.fakd::after, .fa-kit-duotone::after {
+  content: var(--fa)/"";
+  font-feature-settings: "ss01";
+}
+
+@supports not (content: ''/'') {
+  .fakd::after, .fa-kit-duotone::after {
+    content: var(--fa);
+  }
+}
+
+.fa-kit-duotone::before, .fakd::before {
+  position: absolute;
+  color: var(--fa-primary-color, inherit);
+  opacity: var(--fa-primary-opacity, 1); }
+
+.fa-kit-duotone::after, .fakd::after {
+  color: var(--fa-secondary-color, inherit);
+  opacity: var(--fa-secondary-opacity, 0.4); }
+
+.fa-swap-opacity .fa-kit-duotone::before,
+.fa-kit-duotone.fa-swap-opacity::before,
+.fakd.fa-swap-opacity::before{
+  opacity: var(--fa-secondary-opacity, 0.4); }
+
+.fa-swap-opacity .fa-kit-duotone::after,
+.fa-kit-duotone.fa-swap-opacity::after,
+.fakd.fa-swap-opacity::after {
+  opacity: var(--fa-primary-opacity, 1); }
+
+.fa-kit-duotone.fa-stack-1x, .fa-kit-duotone.fa-stack-2x,
+.fakd.fa-stack-1x, .fakd.fa-stack-2x {
+  position: absolute; }
+
+@font-face {
+  font-family: "Font Awesome Kit Duotone";
+  font-style: normal;
+  font-display: block;
+  src: url("../webfonts/custom-icons-duotone.woff2") format("woff2");
+}
